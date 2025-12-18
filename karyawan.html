@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Karyawan</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Sidebar sama seperti sebelumnya -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <h2>Admin Panel</h2>
+        </div>
+
+        <a href="index.html" class="nav-item"> Dashboard</a>
+        <a href="penjualan.html" class="nav-item"> Penjualan</a>
+        <a href="karyawan.html" class="nav-item active"> Karyawan</a>
+        <a href="detailPenjualan.html" class="nav-item"> Detail Penjualan</a>
+        <a href="produk.html" class="nav-item"> Produk</a>
+        <a href="supplier.html" class="nav-item"> Supplier</a>
+        <a href="stokMasuk.html" class="nav-item"> Stok Masuk</a>
+        <a href="kategori.html" class="nav-item"> kategori</a>
+    </div>
+
+    <div class="main-content">
+        <div class="header"><h1>Data Karyawan</h1></div>
+
+        <div class="table-container">
+            <div class="table-header">
+                <h2>Karyawan</h2>
+                <button class="btn btn-primary" onclick="openModal('karyawan')">+ Tambah Karyawan</button>
+            </div>
+
+            <div class="filter-section">
+                <input type="text" placeholder="Cari karyawan..." onkeyup="filterTable('karyawan', this.value)">
+            </div>
+
+            <table id="tableKaryawan">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nama</th>
+                        <th>Password</th>
+                        <th>Alamat</th>
+                        <th>Aksi</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="modal" id="modal">
+        <div class="modal-content" id="modalContent"></div>
+    </div>
+
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/render.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+    renderTable('karyawan');
+    </script>
+</body>
+</html>
